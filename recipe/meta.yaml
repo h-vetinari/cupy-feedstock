@@ -19,6 +19,8 @@
 {% set PYTHON = "$PREFIX/bin/python" %}  # [linux]
 {% set PYTHON = "%PREFIX%\\python" %}  # [win]
 
+# use fake selector to pick up arm_variant_type as used variable
+# [arm_variant_type]
 
 package:
   name: {{ name|lower }}-split
