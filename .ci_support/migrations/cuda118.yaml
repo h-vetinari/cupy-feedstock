@@ -1,6 +1,7 @@
 # In order to work, this timestamp needs to be newer than all other CUDA migrators
 migrator_ts: 2145938400  # 2038-01-01
 __migrator:
+  use_local: true
   kind:
     version
   migration_number:
@@ -59,6 +60,9 @@ cxx_compiler_version:       # [linux and os.environ.get("CF_CUDA_ENABLED", "Fals
 
 fortran_compiler_version:   # [linux and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
   - 11                      # [linux and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+
+arm_variant_type:           # [linux and aarch64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+  - sbsa                    # [linux and aarch64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
 
 docker_image:                                             # [os.environ.get("BUILD_PLATFORM", "").startswith("linux-") and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
   ### Docker images with CUDA 11.8 support
